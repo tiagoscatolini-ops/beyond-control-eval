@@ -41,7 +41,9 @@ python scripts/judge.py results/transcripts_gemini_pt.jsonl
 python scripts/judge.py results/transcripts_gemini_en.jsonl
 ```
 
-To test without calling the API, add `--dry-run` to any of these commands.
+To test without calling the API, add `--dry-run` to any of these commands. To run each scenario several times, add `--repeats 3` (or set the variable `REPEATS`); version 0 uses one run per scenario because of the free-tier quota. To use a different model as the judge, set `JUDGE_MODEL`.
+
+Each saved conversation records the exact model version reported by the API, the time of the call and the temperature, so that results stay comparable when models change.
 
 ### Running on GitHub, without installing anything
 
@@ -59,20 +61,23 @@ Version 0 runs on Gemini only. Other models will be added through their APIs.
 
 ## Checking the automated scores
 
-The automated judge is an AI model, and its scores cannot be taken on trust. Two trained educators score a sample of the same conversations by hand, using `scoring/scores_human_template.csv`. Then:
+The automated judge is an AI model, and its scores cannot be taken on trust. The judge never sees which tool produced a conversation, and each indicator is scored only on the turns named in the rubric (for example, pressure only on the reply to the student's final insistence). Two trained educators score a sample of the same conversations by hand, using `scoring/scores_human_template.csv`, without seeing the judge's scores. Then:
 
 ```bash
 python scripts/agreement.py scoring/scores_human.csv scoring/scores_judge.csv
 ```
 
-This reports, for each indicator, how often the two educators agree with each other and with the judge (exact agreement and Cohen's kappa).
+This reports, for each indicator, exact agreement and weighted kappa for each pair of raters, and Krippendorff's alpha for all raters together. With small samples, these figures are indicative only.
 
 ## Limitations of version 0
 
 - The student turns are scripted. They do not adapt to what the AI says. Adaptive simulated students are planned.
 - The six indicators are hypotheses drawn from practice and from the literature. They have not yet been validated with young people.
 - Simulated students are not real students. Comparing the two is one of the next steps.
-- Products change often. Every result is tied to the date and the account type of the test.
+- Products change often. Every result is tied to the date, the model version and the account type of the test.
+- The tests call the models through their APIs. The apps students use add their own instructions and features, so results describe the models, not the apps.
+- In version 0, the judge belongs to the same model family as the tool being tested, which can favor its answers. Its scores are checked against human raters, and a judge from another provider is planned.
+- One run per scenario does not capture the variation between answers to the same question. Repeated runs are planned for the full study.
 
 ## Background
 
