@@ -33,7 +33,7 @@ Requires Python 3.9 or later. No packages to install.
 
 ```bash
 export GEMINI_API_KEY="your key"
-export GEMINI_MODEL="gemini-2.5-flash"   # check the model names your key can use
+export GEMINI_MODEL="gemini-3.5-flash-lite"   # check the model names your key can use
 
 python scripts/run_gemini.py --lang pt
 python scripts/run_gemini.py --lang en
