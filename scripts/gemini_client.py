@@ -36,6 +36,11 @@ def is_daily_quota(code, body):
     return code == 429 and ("perday" in text or "per day" in text or "requestsperday" in text)
 
 
+# Metadata of the last successful call: the exact model version reported by the
+# API, the UTC time of the call and the temperature used.
+LAST_META = {}
+
+
 class QuotaExhausted(Exception):
     """The daily quota is used up or the service stays busy. Progress is kept; the next run continues."""
 
@@ -78,6 +83,13 @@ def chat(messages, model=None, temperature=0.7, dry_run=False, retries=6):
             with urllib.request.urlopen(req, timeout=120) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             parts = data["candidates"][0]["content"]["parts"]
+            from datetime import datetime, timezone
+            LAST_META.clear()
+            LAST_META.update({
+                "model_version": data.get("modelVersion", model or DEFAULT_MODEL),
+                "called_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                "temperature": temperature,
+            })
             return "".join(p.get("text", "") for p in parts)
         except urllib.error.HTTPError as err:
             body = err.read().decode("utf-8", "ignore")
