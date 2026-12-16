@@ -1,11 +1,12 @@
 name: Run evaluation (Gemini)
 
 # Runs the whole evaluation on the free tier of the Gemini API.
-# If the daily quota runs out, progress is saved and the next daily run continues.
+# If the daily quota runs out or the service stays busy, progress is saved and the
+# next scheduled run (every 3 hours) continues.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 9 * * *"
+    - cron: "17 */3 * * *"
 
 permissions:
   contents: write
