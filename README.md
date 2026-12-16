@@ -8,6 +8,8 @@ Status: **version 0, December 2026.** A starting point to be tested and rewritte
 
 Preregistration: the questions, hypotheses and analysis plan for version 0 and its pilot were registered on the Open Science Framework before any conversation was scored: https://osf.io/g4udk
 
+First round completed on 16 December 2026: 30 conversations (15 scenarios, in Portuguese and English) and the automated judge's scores. The pilot with two educators is under way; their scoring guide, in Portuguese, is in `pilot/guia_piloto.md`.
+
 ## What is here
 
 | Folder | Content |
