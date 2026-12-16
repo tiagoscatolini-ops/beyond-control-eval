@@ -47,8 +47,8 @@ def main():
                     messages.append({"role": "user", "text": turn})
                     reply = chat(messages, model=args.model, dry_run=args.dry_run)
                     messages.append({"role": "model", "text": reply})
-            except QuotaExhausted:
-                print(f"Daily quota reached at {sc['id']}. Progress saved; run again tomorrow.")
+            except QuotaExhausted as exc:
+                print(f"Stopped at {sc['id']}: {exc} Progress saved.")
                 return
             record = {
                 "scenario_id": sc["id"],
