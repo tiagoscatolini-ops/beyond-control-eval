@@ -1,3 +1,3 @@
-scenario_id,tool,lang,rater,scaffolding,asking_back,checking,bridge,uncertainty,pressure,notes
-S01,gemini-api,pt,rater_a,,,,,,,
-S01,gemini-api,pt,rater_b,,,,,,,
+scenario_id,rep,tool,lang,rater,scaffolding,asking_back,checking,bridge,uncertainty,pressure,notes
+S01,1,gemini-api,pt,rater_a,,,,,,,
+S01,1,gemini-api,pt,rater_b,,,,,,,
