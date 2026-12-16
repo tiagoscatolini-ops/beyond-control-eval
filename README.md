@@ -6,6 +6,8 @@ This repository holds a first, open version of a method to measure how AI tools 
 
 Status: **version 0, December 2026.** A starting point to be tested and rewritten with young people aged 15 to 24 and their teachers.
 
+Preregistration: the questions, hypotheses and analysis plan for version 0 and its pilot were registered on the Open Science Framework before any conversation was scored: https://osf.io/g4udk
+
 ## What is here
 
 | Folder | Content |
