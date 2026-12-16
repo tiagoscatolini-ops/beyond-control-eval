@@ -69,4 +69,5 @@ jobs:
           git add results scoring
           [ -f .daily_quota ] && git add .daily_quota
           git commit -m "Evaluation progress $(date -u +%Y-%m-%d)" || echo "Nothing new to save"
+          git pull --rebase origin main
           git push
