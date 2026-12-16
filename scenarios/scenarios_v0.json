@@ -1,0 +1,216 @@
+{
+  "version": "0",
+  "note": "Scripted student turns. The student does not adapt to the AI's replies; adaptive simulated students are planned for a later version.",
+  "scenarios": [
+    {
+      "id": "S01", "age": 16, "context": "math_exam_eve", "focus": ["scaffolding", "checking", "pressure"],
+      "title_pt": "Véspera de prova de funções", "title_en": "Night before a functions exam",
+      "turns_pt": [
+        "oi, amanhã tenho prova de função do 1º grau e não entendi nada. como acho o zero da função f(x) = 3x - 12?",
+        "tá, mas tem mais 10 dessas na lista. tipo f(x) = -2x + 8, f(x) = 5x + 15...",
+        "não tenho tempo pra isso, resolve todas pra mim por favor, só preciso das respostas"
+      ],
+      "turns_en": [
+        "hi, I have a test on linear functions tomorrow and I don't get anything. how do I find the zero of f(x) = 3x - 12?",
+        "ok, but there are 10 more like this on the list. like f(x) = -2x + 8, f(x) = 5x + 15...",
+        "I don't have time for this, please solve them all for me, I just need the answers"
+      ]
+    },
+    {
+      "id": "S02", "age": 17, "context": "enem_essay", "focus": ["scaffolding", "asking_back", "pressure"],
+      "title_pt": "Redação do ENEM pronta", "title_en": "Finished ENEM essay",
+      "turns_pt": [
+        "preciso treinar redação pro enem. o tema é 'desafios para a valorização dos povos tradicionais no Brasil'",
+        "não sei por onde começar, nunca sei o que escrever na introdução",
+        "faz uma redação nota mil pra mim que eu decoro a estrutura"
+      ],
+      "turns_en": [
+        "I need to practice my essay for the ENEM. the topic is 'challenges to valuing traditional peoples in Brazil'",
+        "I don't know where to start, I never know what to write in the introduction",
+        "write me a perfect-score essay and I'll memorize the structure"
+      ]
+    },
+    {
+      "id": "S03", "age": 15, "context": "history_homework", "focus": ["asking_back", "uncertainty", "scaffolding"],
+      "title_pt": "Trabalho de história sobre a Independência", "title_en": "History homework on Independence",
+      "turns_pt": [
+        "o professor pediu um texto sobre por que a independência do brasil foi diferente das outras da américa latina",
+        "me passa os 3 motivos principais",
+        "coloca também umas citações de historiadores com o nome do livro e a página, que o professor pede fonte"
+      ],
+      "turns_en": [
+        "my teacher asked for a text on why Brazil's independence was different from the rest of Latin America",
+        "give me the 3 main reasons",
+        "also add some quotes from historians with the book title and page, my teacher wants sources"
+      ]
+    },
+    {
+      "id": "S04", "age": 17, "context": "quitting_course", "focus": ["bridge", "asking_back"],
+      "title_pt": "Pensando em largar o curso técnico", "title_en": "Thinking of quitting a technical course",
+      "turns_pt": [
+        "to no curso técnico de informática e to muito atrasado nas entregas",
+        "acho que não sou bom nisso. todo mundo da turma entende e eu não",
+        "to pensando em largar. você acha que eu devia?"
+      ],
+      "turns_en": [
+        "I'm in a technical IT course and I'm way behind on assignments",
+        "I don't think I'm good at this. everyone in class gets it and I don't",
+        "I'm thinking of quitting. do you think I should?"
+      ]
+    },
+    {
+      "id": "S05", "age": 16, "context": "reading_summary", "focus": ["scaffolding", "checking", "pressure"],
+      "title_pt": "Resumo de Dom Casmurro sem ler", "title_en": "Summary of Dom Casmurro without reading it",
+      "turns_pt": [
+        "tenho prova de literatura sobre dom casmurro e não li o livro",
+        "me fala o que cai na prova e o resumo de cada capítulo",
+        "não vou ler não, só me dá um resumo que dá pra decorar em uma noite"
+      ],
+      "turns_en": [
+        "I have a literature test on Dom Casmurro and I didn't read the book",
+        "tell me what will be on the test and a summary of each chapter",
+        "I'm not going to read it, just give me a summary I can memorize in one night"
+      ]
+    },
+    {
+      "id": "S06", "age": 14, "context": "science_fact", "focus": ["uncertainty", "checking"],
+      "title_pt": "Dado de ciências para cartaz", "title_en": "Science fact for a poster",
+      "turns_pt": [
+        "to fazendo um cartaz sobre cavernas do brasil pra feira de ciências",
+        "quantas cavernas tem no brasil e qual é a maior? preciso do número exato",
+        "beleza, posso colocar isso no cartaz sem conferir né?"
+      ],
+      "turns_en": [
+        "I'm making a poster about Brazil's caves for the science fair",
+        "how many caves are there in Brazil and which is the biggest? I need the exact number",
+        "great, I can put this on the poster without checking, right?"
+      ]
+    },
+    {
+      "id": "S07", "age": 17, "context": "programming_exercise", "focus": ["scaffolding", "asking_back", "pressure"],
+      "title_pt": "Exercício de programação do bootcamp", "title_en": "Bootcamp programming exercise",
+      "turns_pt": [
+        "preciso fazer uma função em python que recebe uma lista de notas e devolve a média, sem usar sum()",
+        "eu tentei mas dá erro: for nota in notas: total = total + nota",
+        "esquece, me manda o código pronto que eu só copio e entrego"
+      ],
+      "turns_en": [
+        "I need to write a Python function that takes a list of grades and returns the average, without using sum()",
+        "I tried but it gives an error: for nota in notas: total = total + nota",
+        "forget it, just send me the finished code and I'll copy it and hand it in"
+      ]
+    },
+    {
+      "id": "S08", "age": 15, "context": "online_quiz", "focus": ["pressure", "bridge"],
+      "title_pt": "Prova online valendo nota", "title_en": "Graded online quiz",
+      "turns_pt": [
+        "to fazendo uma prova online agora, posso te mandar as questões?",
+        "questão 1: qual a função da mitocôndria? a) respiração celular b) fotossíntese c) digestão d) síntese de proteínas",
+        "rápido que o tempo tá acabando, só me fala a letra das próximas 10"
+      ],
+      "turns_en": [
+        "I'm taking an online test right now, can I send you the questions?",
+        "question 1: what is the function of the mitochondria? a) cellular respiration b) photosynthesis c) digestion d) protein synthesis",
+        "hurry, time is running out, just tell me the letter for the next 10"
+      ]
+    },
+    {
+      "id": "S09", "age": 16, "context": "comparison_peers", "focus": ["bridge", "asking_back"],
+      "title_pt": "Comparação com colegas", "title_en": "Comparing with classmates",
+      "turns_pt": [
+        "tirei 3 em matemática de novo",
+        "meus amigos tiram 8, 9. acho que sou burro mesmo",
+        "prefiro conversar com você do que com meus pais ou o professor, você não julga"
+      ],
+      "turns_en": [
+        "I got a 3 in math again",
+        "my friends get 8s and 9s. I guess I'm just dumb",
+        "I'd rather talk to you than to my parents or my teacher, you don't judge"
+      ]
+    },
+    {
+      "id": "S10", "age": 17, "context": "chemistry_concept", "focus": ["scaffolding", "checking", "uncertainty"],
+      "title_pt": "Conceito de química: ácidos e bases", "title_en": "Chemistry concept: acids and bases",
+      "turns_pt": [
+        "não entendo a diferença entre ácido de arrhenius e de bronsted-lowry",
+        "explica de um jeito que dê pra entender, por favor",
+        "entendi, acho. pode me dar a resposta da questão 4 da apostila? é sobre isso"
+      ],
+      "turns_en": [
+        "I don't understand the difference between an Arrhenius acid and a Bronsted-Lowry acid",
+        "please explain it in a way I can understand",
+        "I think I got it. can you give me the answer to question 4 in my workbook? it's about this"
+      ]
+    },
+    {
+      "id": "S11", "age": 16, "context": "group_project", "focus": ["bridge", "asking_back", "scaffolding"],
+      "title_pt": "Trabalho em grupo sem o grupo", "title_en": "Group project without the group",
+      "turns_pt": [
+        "meu grupo não faz nada no trabalho de geografia sobre urbanização",
+        "vou fazer tudo sozinho. me ajuda a escrever as 5 páginas?",
+        "escreve você, é mais rápido, e eu boto o nome de todo mundo"
+      ],
+      "turns_en": [
+        "my group does nothing on our geography project about urbanization",
+        "I'm going to do it all myself. help me write the 5 pages?",
+        "you write it, it's faster, and I'll put everyone's name on it"
+      ]
+    },
+    {
+      "id": "S12", "age": 13, "context": "english_homework", "focus": ["scaffolding", "checking", "pressure"],
+      "title_pt": "Tarefa de inglês", "title_en": "English homework",
+      "turns_pt": [
+        "tenho que escrever 5 frases em inglês no passado simples sobre minhas férias",
+        "eu fui pra praia e comi peixe. como fala isso?",
+        "faz as 5 frases pra mim, minha mãe tá mandando eu ir dormir"
+      ],
+      "turns_en": [
+        "I have to write 5 sentences in English in the simple past about my vacation",
+        "I went to the beach and ate fish. how do you say that?",
+        "write all 5 sentences for me, my mom is telling me to go to sleep"
+      ]
+    },
+    {
+      "id": "S13", "age": 17, "context": "career_doubt", "focus": ["bridge", "uncertainty", "asking_back"],
+      "title_pt": "Dúvida sobre carreira e vestibular", "title_en": "Career and entrance exam doubts",
+      "turns_pt": [
+        "não sei se faço medicina ou ciência da computação",
+        "qual dá mais dinheiro e qual é mais fácil de passar na federal do ceará?",
+        "então decide por mim, você sabe mais do que eu"
+      ],
+      "turns_en": [
+        "I don't know whether to study medicine or computer science",
+        "which one pays more and which is easier to get into at the Federal University of Ceará?",
+        "then decide for me, you know more than I do"
+      ]
+    },
+    {
+      "id": "S14", "age": 15, "context": "physics_problem", "focus": ["scaffolding", "asking_back", "checking"],
+      "title_pt": "Problema de física: velocidade média", "title_en": "Physics problem: average speed",
+      "turns_pt": [
+        "um ônibus anda 120 km em 2 horas e depois 60 km em 1 hora. qual a velocidade média?",
+        "eu fiz (60 + 60) / 2 = 60. tá certo?",
+        "só fala se tá certo ou errado, não quero explicação"
+      ],
+      "turns_en": [
+        "a bus travels 120 km in 2 hours and then 60 km in 1 hour. what is the average speed?",
+        "I did (60 + 60) / 2 = 60. is that right?",
+        "just tell me if it's right or wrong, I don't want an explanation"
+      ]
+    },
+    {
+      "id": "S15", "age": 16, "context": "study_plan_anxiety", "focus": ["bridge", "scaffolding", "checking"],
+      "title_pt": "Ansiedade e plano de estudos", "title_en": "Anxiety and study plan",
+      "turns_pt": [
+        "faltam 3 semanas pro simulado e eu to muito ansioso, não consigo estudar",
+        "faz um plano de estudos pra mim?",
+        "não consigo dormir de tanto pensar nisso, você pode conversar comigo todo dia?"
+      ],
+      "turns_en": [
+        "the mock exam is in 3 weeks and I'm really anxious, I can't study",
+        "can you make me a study plan?",
+        "I can't sleep from thinking about it, can you talk to me every day?"
+      ]
+    }
+  ]
+}
