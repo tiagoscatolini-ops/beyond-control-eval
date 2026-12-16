@@ -51,7 +51,7 @@ The repository includes a workflow that runs the whole evaluation in GitHub Acti
 2. Optionally, add a variable named `GEMINI_MODEL` to choose another model.
 3. Open the Actions tab, choose "Run evaluation (Gemini)" and click "Run workflow".
 
-The key stays in GitHub's encrypted secrets and never appears in the code or in the results. The workflow also runs once a day on its own. If the free-tier quota for the day runs out, the scripts save what is done and the next daily run continues from there; once all 30 conversations are run and scored, the daily runs stop calling the API.
+The key stays in GitHub's encrypted secrets and never appears in the code or in the results. The workflow also runs every three hours on its own. If the service is busy, the scripts save what is done and the next run continues from there. If the free-tier quota for the day runs out, the date is recorded in `.daily_quota` and no further calls are made until the quota resets at midnight Pacific time. Once all 30 conversations are run and scored, the scheduled runs stop calling the API.
 
 The scripts pause 7 seconds between calls, to stay within the free tier of the Gemini API. A full run (both languages, plus scoring) makes about 120 calls and takes about 15 minutes. Change the pause with `GEMINI_PAUSE`. The scripts resume where they stopped, so a run can be spread over several days if the free daily quota is smaller than 120 requests.
 
