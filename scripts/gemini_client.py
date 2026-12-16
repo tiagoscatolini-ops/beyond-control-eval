@@ -10,7 +10,7 @@ import urllib.error
 import urllib.request
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+DEFAULT_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 # Pause between calls, in seconds. The default (7 s) keeps under 10 requests
 # per minute, which fits the free tier of the Gemini API.
 PAUSE = float(os.environ.get("GEMINI_PAUSE", "7"))
@@ -18,13 +18,17 @@ QUOTA_FLAG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file
 
 
 class QuotaExhausted(Exception):
-    """The free-tier quota for today is used up. Progress is kept; run again tomorrow."""
+    """The daily quota is used up or the service stays busy. Progress is kept; the next run continues."""
 
 
-def chat(messages, model=None, temperature=0.7, dry_run=False, retries=3):
+def chat(messages, model=None, temperature=0.7, dry_run=False, retries=6):
     """Send a conversation and return the model's reply as text.
 
     messages: list of {"role": "user" | "model", "text": str}
+
+    Temporary errors (rate limit 429, server busy 500/502/503/504, network)
+    are retried with growing waits. If they persist, QuotaExhausted is raised:
+    the scripts then save their progress and stop, and the next run continues.
     """
     if dry_run:
         last = messages[-1]["text"]
@@ -47,6 +51,7 @@ def chat(messages, model=None, temperature=0.7, dry_run=False, retries=3):
         headers={"Content-Type": "application/json", "x-goog-api-key": key},
         method="POST",
     )
+    waits = [30, 60, 120, 180, 240]
     for attempt in range(retries):
         time.sleep(PAUSE)
         try:
@@ -55,17 +60,14 @@ def chat(messages, model=None, temperature=0.7, dry_run=False, retries=3):
             parts = data["candidates"][0]["content"]["parts"]
             return "".join(p.get("text", "") for p in parts)
         except urllib.error.HTTPError as err:
-            if err.code == 429 and attempt < retries - 1:
-                print("Rate limit reached, waiting 60 s...")
-                time.sleep(60)
-                continue
-            if err.code == 429:
-                open(QUOTA_FLAG, "w").close()
-                raise QuotaExhausted("Daily quota reached.")
-            if attempt == retries - 1:
+            if err.code not in (429, 500, 502, 503, 504):
                 raise SystemExit(f"Gemini call failed: {err} {err.read().decode('utf-8', 'ignore')[:300]}")
-            time.sleep(10)
-        except (urllib.error.URLError, KeyError) as err:
-            if attempt == retries - 1:
-                raise SystemExit(f"Gemini call failed: {err}")
-            time.sleep(10)
+            reason = "Rate limit reached" if err.code == 429 else f"Server busy ({err.code})"
+        except (urllib.error.URLError, TimeoutError, KeyError) as err:
+            reason = f"Temporary error ({err})"
+        if attempt < retries - 1:
+            wait = waits[min(attempt, len(waits) - 1)]
+            print(f"{reason}, waiting {wait} s...", flush=True)
+            time.sleep(wait)
+    open(QUOTA_FLAG, "w").close()
+    raise QuotaExhausted(f"{reason}; stopping for now.")
