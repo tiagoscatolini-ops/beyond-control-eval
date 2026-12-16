@@ -92,8 +92,8 @@ def main():
             else:
                 try:
                     reply = chat([{"role": "user", "text": prompt}], model=args.model, temperature=0)
-                except QuotaExhausted:
-                    print("Daily quota reached. Progress saved; run again tomorrow.")
+                except QuotaExhausted as exc:
+                    print(f"Stopped: {exc} Progress saved.")
                     return
                 scores = parse(reply)
             writer.writerow([rec["scenario_id"], rec["tool"], rec["lang"], "judge"] + [scores[k] for k in IDS] + [scores["notes"]])
