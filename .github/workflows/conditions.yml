@@ -1,13 +1,16 @@
 name: Second exploratory addendum (conditions and coding)
 
-# Registrado antes da coleta em osf.io/bjg8u. Roda à mão ou a cada 3 horas, nunca por pull request.
+# Registrado antes da coleta em osf.io/bjg8u. Nunca roda por pull request.
+# Cada rodada chama a próxima até completar 340 conversas e 880 classificações.
+# O agendamento de hora em hora é a reserva, porque o GitHub pode atrasar ou pular horários.
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 */3 * * *"
+    - cron: "23 * * * *"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: evaluation
@@ -16,7 +19,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 170
+    timeout-minutes: 240
     env:
       PYTHONUNBUFFERED: "1"
     steps:
@@ -51,3 +54,14 @@ jobs:
           git commit -m "Second addendum progress $(date -u +%Y-%m-%d)" || echo "Nothing new to save"
           git pull --rebase origin main
           git push
+      - name: Call the next round
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          conv=$(cat results/conditions/transcripts_conditions.jsonl 2>/dev/null | wc -l)
+          codes=$(cat results/classification/codes.jsonl 2>/dev/null | wc -l)
+          echo "Conversations: $conv of 340. Classifications: $codes of 880."
+          if [ "$conv" -ge 340 ] && [ "$codes" -ge 880 ]; then echo "All done."; exit 0; fi
+          sleep 2400
+          gh workflow run conditions.yml --repo "$GITHUB_REPOSITORY" --ref main
