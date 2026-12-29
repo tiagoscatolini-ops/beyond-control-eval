@@ -13,7 +13,7 @@ permissions:
   actions: write
 
 concurrency:
-  group: evaluation
+  group: second-addendum
   cancel-in-progress: false
 
 jobs:
