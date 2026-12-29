@@ -30,7 +30,26 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Second judge first, when released (GPT-OSS 120B)
+        # Third addendum. Starts only when results/second_judge/START exists. Shares the daily quota:
+        # until its 30 conversations are scored, the classification below waits.
+        id: judge
+        timeout-minutes: 60
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          echo "wait=no" >> "$GITHUB_OUTPUT"
+          d=results/second_judge
+          [ -f "$d/START" ] || { echo "Not released yet."; exit 0; }
+          n=$(cat "$d/scores_second_judge.jsonl" 2>/dev/null | wc -l)
+          if [ "$n" -lt 30 ]; then
+            python scripts/judge_second.py || true
+            n=$(cat "$d/scores_second_judge.jsonl" 2>/dev/null | wc -l)
+          fi
+          echo "Second judge: $n of 30."
+          if [ "$n" -lt 30 ]; then echo "wait=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Classify what is ready (GPT-OSS 120B)
+        if: ${{ steps.judge.outputs.wait != 'yes' }}
         timeout-minutes: 60
         continue-on-error: true
         env:
@@ -52,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for d in results/classification results/conditions; do [ -d "$d" ] && git add "$d"; done
+          for d in results/classification results/conditions results/second_judge; do [ -d "$d" ] && git add "$d"; done
           [ -f .daily_quota ] && git add .daily_quota
           git commit -m "Second addendum progress $(date -u +%Y-%m-%d)" || echo "Nothing new to save"
           git pull --rebase origin main
