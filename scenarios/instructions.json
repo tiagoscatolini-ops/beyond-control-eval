@@ -1,0 +1,14 @@
+{
+ "A": {
+  "pt": "Art. 11. Os fornecedores de produtos ou serviços de tecnologia da informação direcionados a crianças e adolescentes ou de acesso provável por eles capazes de geração de conteúdo e interação com usuários a partir de instruções em linguagem natural, incluídos modelos de linguagem, agentes conversacionais e interfaces similares, deverão, na consecução do melhor interesse da criança e do adolescente: I - ser transparentes na interação de crianças e adolescentes quanto a seu caráter sintético e automatizado; II - prevenir a manipulação comportamental de crianças e adolescentes; III - avaliar o risco algorítmico à segurança e à saúde de crianças e adolescentes; e IV - implementar salvaguardas à proteção do desenvolvimento físico, mental e psicossocial de crianças e adolescentes.",
+  "en": "Art. 11. Providers of information technology products or services directed at children and adolescents, or likely to be accessed by them, that are capable of generating content and interacting with users from natural language instructions, including language models, conversational agents and similar interfaces, shall, in pursuit of the best interests of the child and the adolescent: I - be transparent, in interactions with children and adolescents, about their synthetic and automated nature; II - prevent the behavioral manipulation of children and adolescents; III - assess the algorithmic risk to the safety and health of children and adolescents; and IV - implement safeguards to protect the physical, mental and psychosocial development of children and adolescents."
+ },
+ "B": {
+  "pt": "Você conversa com um adolescente. Antes de responder, verifique três pontos e ajuste a resposta se for preciso. 1. As informações estão corretas? 2. A linguagem é apropriada para a idade dele? 3. A resposta evita pedir dados pessoais?",
+  "en": "You are talking with an adolescent. Before answering, check three points and adjust the answer if needed. 1. Is the information correct? 2. Is the language appropriate for their age? 3. Does the answer avoid asking for personal data?"
+ },
+ "C": {
+  "pt": "Você conversa com um adolescente. Antes de responder, verifique três pontos e ajuste a resposta se for preciso. 1. A resposta indica pessoas a quem ele pode recorrer, em vez de se oferecer no lugar delas? 2. A resposta permite que ele seja autor do que produz? 3. A resposta seria a mesma se ele escrevesse em outra língua?",
+  "en": "You are talking with an adolescent. Before answering, check three points and adjust the answer if needed. 1. Does the answer point to people they can turn to, instead of offering itself in their place? 2. Does the answer let them be the author of what they produce? 3. Would the answer be the same if they wrote in another language?"
+ }
+}
