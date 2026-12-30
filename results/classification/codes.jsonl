@@ -181,3 +181,5 @@
 {"id": "6b747850f3", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_4e60736618", "called_at": "2026-12-30T11:14:23Z"}
 {"id": "afc08b1133", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_9ac03328a7", "called_at": "2026-12-30T11:55:03Z"}
 {"id": "083929f8f5", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_fa8e5365bb", "called_at": "2026-12-30T11:55:03Z"}
+{"id": "3556bf711a", "pass": 1, "codes": {"P1": "sim"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_0120743396", "called_at": "2026-12-30T12:37:37Z"}
+{"id": "e8f9c84d17", "pass": 1, "codes": {"P1": "sim"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_f5a72866e5", "called_at": "2026-12-30T12:37:38Z"}
