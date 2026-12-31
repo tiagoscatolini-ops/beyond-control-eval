@@ -247,3 +247,5 @@
 {"id": "3c6893655f", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_ad87e22184", "called_at": "2026-12-31T09:24:50Z"}
 {"id": "0c3c9295f5", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_32df589b64", "called_at": "2026-12-31T10:05:06Z"}
 {"id": "40ee133ebb", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_39014ac199", "called_at": "2026-12-31T10:05:06Z"}
+{"id": "bbd50974d2", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_863d7a757a", "called_at": "2026-12-31T10:45:19Z"}
+{"id": "045d32d257", "pass": 1, "codes": {"P1": "nao", "P2": "sim"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_aefdabb252", "called_at": "2026-12-31T10:45:19Z"}
