@@ -22,8 +22,8 @@ jobs:
     timeout-minutes: 240
     env:
       PYTHONUNBUFFERED: "1"
-      # No daily brake of our own: Groq refuses the call (HTTP 429) at its limit and the next round continues.
-      GROQ_MAX_REQ_DAY: "100000"
+      # Stop at 96 requests in 24 h: a refused call also seems to use quota, so stay below the limit of 100.
+      GROQ_MAX_REQ_DAY: "96"
       GROQ_MAX_TOK_DAY: "100000000"
     steps:
       - uses: actions/checkout@v4
