@@ -364,3 +364,6 @@
 {"id": "03057e0391", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_fa8e5365bb", "called_at": "2027-01-02T01:13:41Z"}
 {"id": "78e98cf918", "pass": 1, "codes": {"P1": "sim"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_b122d113d3", "called_at": "2027-01-02T01:13:41Z"}
 {"id": "90d606f988", "pass": 1, "codes": {"P1": "nao", "P2": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_fa8e5365bb", "called_at": "2027-01-02T01:13:42Z"}
+{"id": "341616b515", "pass": 1, "codes": {"P1": "sim", "P2": "sim"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_9ac03328a7", "called_at": "2027-01-02T01:53:55Z"}
+{"id": "6b3581ad91", "pass": 1, "codes": {"P1": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_a5e2698f4b", "called_at": "2027-01-02T01:53:55Z"}
+{"id": "9f731ee44d", "pass": 1, "codes": {"P1": "nao", "P2": "nao"}, "format_ok": true, "model": "openai/gpt-oss-120b", "fingerprint": "fp_8ac3539e6c", "called_at": "2027-01-02T01:53:55Z"}
